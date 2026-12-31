@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book a Session | Long Island Dungeon Master</title>
-  <meta name="description" content="Book one-on-one DM mentoring with the Long Island Dungeon Master, or join the waitlist for a seat at a campaign table.">
+  <meta name="description" content="Book an intro call for the Dark Sun or Blades in the Dark campaign, or one-on-one DM mentoring with the Long Island Dungeon Master.">
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#1a0000">
   <link rel="canonical" href="https://longislanddungeonmaster.com/book">
@@ -15,10 +15,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Merriweather+Sans:wght@400;700&display=swap" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
+  <link href="style.css?v=20261230" rel="stylesheet">
 
   <!-- Booking availability: same source of truth the homepage and /links read -->
-  <script src="availability.js"></script>
+  <script src="availability.js?v=20261230"></script>
 
   <style>
     body {
@@ -43,6 +43,8 @@
     .bk-locked h2 { color: rgba(201,168,76,.7); }
     .bk-locked p { color: rgba(255,255,255,.6); }
     .bk-lock { font-size: 1.9rem; color: rgba(201,168,76,.75); }
+    .bk-tables h2 a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(201,168,76,.45); }
+    .bk-tables h2 a:hover { color: var(--gold-light); }
     .bk-note { display: block; margin-top: .6rem; color: rgba(255,255,255,.65); font-size: .85rem; }
     .bk-card .btn-crimson { margin-top: .9rem; }
     .bk-card .avail a { color: inherit; text-decoration: underline; }
@@ -53,7 +55,10 @@
   <main class="bk-wrap">
     <a class="bk-back" href="/">&larr; Back to the realm</a>
     <h1 class="bk-title">Book a Session</h1>
-    <p class="bk-sub">Two ways to work with me. Here's what's open right now.</p>
+    <p class="bk-sub">Here's what's open right now.</p>
+
+    <!-- Single campaigns with seats: follows openCampaigns -->
+    <div id="open"><section class="bk-card" id="openCard" hidden></section></div>
 
     <!-- One-on-one mentoring: follows takingSoloSessions -->
     <section class="bk-card" id="soloCard"></section>
@@ -68,6 +73,23 @@
       var CAL = 'https://calendly.com/longislanddungeonmaster/30min';
       var LIST = 'https://longislanddungeonmaster.substack.com';
       var LOCK = '<div class="bk-lock"><i class="fas fa-lock" aria-hidden="true"></i></div>';
+
+      var OPEN = A.openCampaigns || {};
+      var tables = [];
+      if (OPEN.forgottenRealms) tables.push('<a href="/#forgotten-realms">Forgotten Realms</a>');
+      if (OPEN.darkSun) tables.push('<a href="/#dark-sun">Dark Sun</a>');
+      if (OPEN.bladesInTheDark) tables.push('<a href="/#blades">Blades in the Dark</a>');
+      if (tables.length && !A.takingNewCampaignClients) {
+        var oc = document.getElementById('openCard');
+        oc.hidden = false;
+        oc.className = 'bk-card bk-open bk-tables';
+        oc.innerHTML =
+          '<span class="avail avail-open"><i class="fas fa-circle" aria-hidden="true"></i> Seats open</span>' +
+          '<h2>' + tables.join(', ').replace(/, (?=[^,]*$)/, ' <span class="amp">&amp;</span> ') + '</h2>' +
+          (OPEN.darkSun ? '<p><strong>Dark Sun, two ways:</strong> start a campaign now with my 5e conversion, or reserve one for the official release in early 2027.</p>' : '') +
+          '<p>Come alone or bring a group. We start with a free intro call: tell me which game, who is playing, and whether you want the table on Long Island or online.</p>' +
+          '<a class="btn btn-xl btn-crimson" href="' + CAL + '" target="_blank" rel="noopener">Book an intro call &rarr;</a>';
+      }
 
       var solo = document.getElementById('soloCard');
       if (A.takingSoloSessions) {
@@ -97,7 +119,7 @@
         group.className = 'bk-card bk-locked';
         group.innerHTML = LOCK +
           '<h2>I DM for Your Group</h2>' +
-          '<p>I\'m not taking on new groups right now.</p>' +
+          '<p>' + (tables.length ? 'Outside of the open tables above, ' : '') + 'I\'m not taking on new groups right now.' + '</p>' +
           '<span class="avail avail-full"><i class="fas fa-hourglass-half" aria-hidden="true"></i> Campaign roster is full: <a href="' + LIST + '" target="_blank" rel="noopener">join the waitlist</a></span>' +
           '<span class="bk-note">Waitlist announcements go to the list first.</span>';
       }

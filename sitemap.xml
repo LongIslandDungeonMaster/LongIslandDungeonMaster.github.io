@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://longislanddungeonmaster.com/</loc>
-    <lastmod>2026-09-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://longislanddungeonmaster.com/grimoire</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -85,18 +85,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://longislanddungeonmaster.com/downloads/gnashers-grimoire</loc>
-    <lastmod>2026-11-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://longislanddungeonmaster.com/downloads/gnashers-satchel</loc>
-    <lastmod>2026-11-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://longislanddungeonmaster.com/downloads/goblins-in-the-hedge-keeper</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -122,13 +110,13 @@
   </url>
   <url>
     <loc>https://longislanddungeonmaster.com/downloads/nat20-table-keeper</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://longislanddungeonmaster.com/downloads/npc-wants-keeper</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -189,6 +177,12 @@
   <url>
     <loc>https://longislanddungeonmaster.com/downloads/the-king-under-the-floor-keeper</loc>
     <lastmod>2026-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://longislanddungeonmaster.com/downloads/the-last-night-of-the-year-keeper</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -283,8 +277,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://longislanddungeonmaster.com/downloads/what-comes-to-the-light-keeper</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://longislanddungeonmaster.com/downloads/what-the-rope-will-bear-keeper</loc>
     <lastmod>2026-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://longislanddungeonmaster.com/downloads/what-the-winter-road-holds-keeper</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

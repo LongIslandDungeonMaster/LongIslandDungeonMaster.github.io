@@ -2179,3 +2179,152 @@ html.js [data-reveal].revealed {
   font-size:12px;letter-spacing:.04em;color:#9c8a76}
 .g-packs-note{margin-top:22px;font-size:14px;line-height:1.6;color:#9c8a76;max-width:70ch}
 @media (prefers-reduced-motion:reduce){.g-pack{transition:none}.g-pack:hover{transform:none}}
+
+/* ===== DARK SUN STRIP (under the header) ===== */
+.ds-strip { position: relative; display: block; overflow: hidden; isolation: isolate; border-top: 2px solid #d9772f; border-bottom: 2px solid #d9772f; background: #170802; text-decoration: none; }
+.ds-strip > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; transition: transform 1.2s ease; }
+.ds-strip::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 42% 120% at 50% 50%, rgba(14,4,0,0.82), rgba(14,4,0,0.5) 60%, transparent 100%); }
+.ds-strip-text { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 2.2rem; min-height: 112px; padding: 1rem; text-align: center; }
+.ds-strip-title, #dark-sun .fc-title {
+  font-family: 'Breathe Fire', 'UnifrakturMaguntia', cursive;
+  background: linear-gradient(180deg, #ffe2a6 5%, #f79a3c 48%, #d23a14 92%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 2px rgba(0,0,0,0.85)) drop-shadow(0 0 22px rgba(230,80,20,0.5));
+}
+.ds-strip-title { font-size: clamp(3rem, 5vw, 4.2rem); line-height: 1.1; padding: 0 0.1em; }
+.ds-strip-line { color: #f6e3c4; font-size: 1.1rem; text-shadow: 0 1px 6px #000; }
+.ds-strip-cta { padding: 0.6rem 1.3rem; font-family: 'Merriweather Sans', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #1c0a02; background: #f2a04a; border-radius: 2px; transition: background 0.25s ease; }
+.ds-strip:hover > img { transform: scale(1.03); }
+.ds-strip:hover .ds-strip-cta, .ds-strip:focus-visible .ds-strip-cta { background: #ffc27a; }
+
+/* ===== SIGNATURE SETTING: FORGOTTEN REALMS ===== */
+#forgotten-realms { --fc: #f0cf6a; --fc-soft: #f3e6bd; --fc-line: rgba(240,207,106,0.34); background: #080b0a; border-top: 2px solid var(--gold); }
+.fr-scene { position: absolute; top: 0; left: 0; right: 0; height: 760px; z-index: -1; }
+.fr-scene img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
+.fr-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, #080b0a 94%), linear-gradient(90deg, rgba(8,11,10,0.93) 0%, rgba(8,11,10,0.8) 38%, transparent 68%); }
+.fr-head { max-width: 560px; min-height: 440px; }
+.fr-badge { display: inline-block; margin: 0 0 1rem; padding: 0.35rem 0.9rem; background: var(--gold); color: var(--crimson-dark); font-family: 'Merriweather Sans', sans-serif; font-size: 0.85rem; font-weight: 700; border-radius: 3px; }
+.fr-badge i { margin-right: 0.3rem; }
+#forgotten-realms .fc-title { font-family: 'Breathe Fire', 'UnifrakturMaguntia', cursive; color: var(--fc); font-size: clamp(3.2rem, 7.5vw, 6rem); text-shadow: 0 0 28px rgba(240,200,80,0.4), 0 3px 3px #000; }
+.fr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+.fr-art { color: var(--fc-soft); text-decoration: underline; text-underline-offset: 4px; }
+.fr-art:hover { color: #fff; }
+.fr-places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.4rem; }
+.fr-place { border-top: 1px solid var(--fc-line); padding-top: 1rem; }
+.fr-place h4 { font-family: 'Breathe Fire', 'UnifrakturMaguntia', cursive; color: var(--fc); font-size: 1.9rem; margin: 0 0 0.4rem; }
+.fr-place p { color: rgba(255,255,255,0.86); font-size: 0.97rem; line-height: 1.7; margin: 0; }
+.fr-place .fr-run { color: var(--fc-soft); font-style: italic; font-size: 0.9rem; margin-top: 0.4rem; }
+@media (max-width: 900px) { .fr-places { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 641px) and (max-width: 991px) { .fr-head { max-width: 420px; } .fr-scene img { object-position: 78% 30%; } }
+@media (max-width: 640px) {
+  .fr-places { grid-template-columns: 1fr; gap: 1.4rem; }
+  .fr-scene::after { background: linear-gradient(180deg, rgba(8,11,10,0.62), rgba(8,11,10,0.8) 55%, #080b0a 94%); }
+}
+
+/* ===== FEATURED CAMPAIGNS (Dark Sun, Blades in the Dark) ===== */
+.feature-campaign { position: relative; isolation: isolate; overflow: hidden; padding: 5.5rem 0 4.5rem; scroll-margin-top: 56px; }
+#dark-sun { --fc: #f2a04a; --fc-soft: #f6dcb8; --fc-line: rgba(226,120,50,0.42); background: #170802; border-top: 2px solid #d9772f; }
+#blades   { --fc: #8fd0d6; --fc-soft: #cfe3e6; --fc-line: rgba(120,180,190,0.34); background: #070d12; border-top: 2px solid #4d8790; }
+.fc-scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.fc-scene-rain {
+  inset: -20% 0 0;
+  background: repeating-linear-gradient(101deg, transparent 0 13px, rgba(160,210,220,0.055) 13px 14px, transparent 14px 31px);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 92%); mask-image: linear-gradient(180deg, #000, transparent 92%);
+}
+.fc-head { max-width: 760px; margin: 0 auto; text-align: center; }
+.fc-status { margin: 0 0 1rem; min-height: 1.9rem; }
+.fc-title { font-size: clamp(3.4rem, 10vw, 7rem); line-height: 1.05; margin: 0 0 1.1rem; }
+#blades .fc-title {
+  font-family: 'Breathe Fire', 'UnifrakturMaguntia', cursive;
+  color: #dff3f5;
+  font-size: clamp(2.9rem, 8.4vw, 6.2rem);
+  text-shadow: 0 0 26px rgba(110,200,215,0.45), 0 3px 3px #000;
+}
+#blades .fc-title span { font-size: 0.55em; color: var(--fc); }
+.fc-lead { color: rgba(255,255,255,0.9); font-size: clamp(1.02rem, 1.6vw, 1.16rem); line-height: 1.85; margin-bottom: 1.8rem; }
+.fc-facts { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; border-top: 1px solid var(--fc-line); border-bottom: 1px solid var(--fc-line); }
+.fc-facts > div { flex: 1 1 180px; padding: 0.9rem 1rem; }
+.fc-facts dt { font-family: 'Merriweather Sans', sans-serif; font-size: 0.78rem; font-weight: 700; color: var(--fc); }
+.fc-facts dd { margin: 0.2rem 0 0; color: #fff; font-size: 0.95rem; }
+.fc-sub { text-align: center; color: var(--fc-soft); font-family: 'Merriweather', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.35rem; margin: 3rem 0 1.4rem; }
+.openings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.opening { background: rgba(0,0,0,0.42); border: 1px solid var(--fc-line); border-radius: 5px; overflow: hidden; }
+.opening-art { position: relative; overflow: hidden; }
+.opening-art img { display: block; width: 100%; height: auto; }
+.opening-body { padding: 1.3rem 1.35rem 1.5rem; }
+.opening h4 { font-family: 'Breathe Fire', 'UnifrakturMaguntia', cursive; color: var(--fc); font-size: 1.75rem; margin: 0 0 0.55rem; }
+.opening p { color: rgba(255,255,255,0.84); font-size: 0.95rem; line-height: 1.75; margin: 0; }
+.fc-cta { text-align: center; margin-top: 2.4rem; }
+.fc-btn { background: var(--fc); border: 2px solid var(--fc); color: #0e0602; font-weight: 700; }
+.fc-btn:hover, .fc-btn:focus-visible { background: transparent; border-color: var(--fc); color: var(--fc); }
+.fc-legal { max-width: 640px; margin: 1.6rem auto 0; text-align: center; font-size: 0.78rem; line-height: 1.6; color: rgba(255,255,255,0.6); }
+.avail a { color: inherit; text-decoration: underline; }
+#mentoringRoster a { color: var(--gold-light); }
+.campaign-open-line { margin-bottom: 0.7rem; }
+.campaign-status .avail-open { justify-content: center; }
+@media (max-width: 900px) { .openings { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
+@media (max-width: 640px) { .feature-campaign { padding-top: 4rem; } .fc-facts > div { flex-basis: 100%; padding: 0.6rem 1rem; } }
+
+/* Dark Sun: play now / reserve for the release */
+.fc-news { color: #ffd9a0; font-size: 1.05rem; line-height: 1.7; margin: 0; }
+.ds-offers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 960px; margin: 2rem auto 0; }
+.ds-offer { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2rem 1.8rem; border: 1px solid #d9772f; border-radius: 5px; background: rgba(20,6,0,0.62); }
+.ds-offer h3 { font-family: 'Breathe Fire', 'UnifrakturMaguntia', cursive; color: #ffc27a; font-size: 2.2rem; line-height: 1.1; margin: 0 0 0.8rem; }
+.ds-offer p { color: rgba(255,255,255,0.88); font-size: 0.98rem; line-height: 1.75; margin: 0 0 1.4rem; }
+.ds-offer .btn { margin-top: auto; }
+.fc-btn-line { background: transparent; color: var(--fc); }
+.fc-btn-line:hover, .fc-btn-line:focus-visible { background: var(--fc); color: #0e0602; }
+.ds-facts { max-width: 760px; margin: 2.4rem auto 0; }
+@media (max-width: 760px) { .ds-offers { grid-template-columns: 1fr; } .ds-offer { padding: 1.6rem 1.2rem; } }
+/* Leave room for the Dark Sun strip on the first screen */
+@media (min-width: 992px) {
+  .masthead { min-height: calc(100vh - 120px); }
+  .masthead .hero-inner { padding-top: 5.4rem; padding-bottom: 2.9rem; }
+  .masthead .scroll-hint { bottom: 0.4rem; }
+}
+
+/* Painted scenes and card art for the setting sections */
+.fr-scene { height: 820px; }
+#dark-sun .fr-scene img { object-position: 50% 40%; }
+#dark-sun .fr-scene::after { background: linear-gradient(180deg, transparent 50%, #170802 94%), linear-gradient(270deg, rgba(20,6,0,0.92) 0%, rgba(20,6,0,0.78) 40%, transparent 70%); }
+#blades .fr-scene::after { background: linear-gradient(180deg, transparent 50%, #070d12 94%), linear-gradient(90deg, rgba(4,9,13,0.94) 0%, rgba(4,9,13,0.82) 42%, transparent 74%); }
+.fr-head-right { margin-left: auto; }
+.fr-head .fc-facts { justify-content: flex-start; }
+.fr-head .fc-facts > div { flex: 1 1 140px; padding-left: 0; }
+.fr-place { border: 1px solid var(--fc-line); border-radius: 6px; padding: 0 0 1.3rem; overflow: hidden; background: rgba(0,0,0,0.5); box-shadow: 0 6px 22px rgba(0,0,0,0.55); }
+.fr-place > p { padding: 0 1.3rem; }
+.fr-place-art { position: relative; overflow: hidden; margin-bottom: 0.9rem; }
+.fr-place-art img, .opening-art img, .ds-offer-art img { display: block; width: 100%; height: auto; transition: transform 0.6s ease; }
+.fr-place-art::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, transparent, rgba(5,7,6,0.94)); }
+.fr-place-art h4 { position: absolute; left: 1.3rem; right: 1.3rem; bottom: 0.5rem; z-index: 1; margin: 0; font-size: 2.2rem; text-shadow: 0 2px 4px #000, 0 0 14px #000; }
+.fr-place:hover img, .opening:hover img, .ds-offer:hover img { transform: scale(1.05); }
+.ds-offers { max-width: 1080px; }
+.ds-offer { overflow: hidden; padding: 0 1.8rem 2rem; box-shadow: 0 10px 34px rgba(0,0,0,0.6); }
+.ds-offer-art { align-self: stretch; margin: 0 -1.8rem 1.4rem; overflow: hidden; border-bottom: 1px solid #d9772f; }
+.opening { box-shadow: 0 6px 22px rgba(0,0,0,0.55); }
+@media (max-width: 991px) {
+  .fr-head-right { margin-left: 0; }
+  #dark-sun .fr-scene::after { background: linear-gradient(180deg, rgba(20,6,0,0.45), rgba(20,6,0,0.7) 45%, #170802 94%); }
+  #blades .fr-scene::after { background: linear-gradient(180deg, rgba(4,9,13,0.45), rgba(4,9,13,0.74) 45%, #070d12 94%); }
+}
+@media (min-width: 641px) and (max-width: 991px) { #dark-sun .fr-head, #blades .fr-head { max-width: 640px; } }
+@media (max-width: 760px) { .ds-offer { padding: 0 1.2rem 1.6rem; } .ds-offer-art { margin: 0 -1.2rem 1.2rem; } }
+
+/* Phones and tablets: the painting sits above the headline instead of behind it */
+@media (max-width: 991px) {
+  .feature-campaign { padding-top: 23rem; }
+  .fr-scene { height: 560px; }
+  #forgotten-realms .fr-scene::after { background: linear-gradient(180deg, transparent 38%, rgba(8,11,10,0.86) 68%, #080b0a 96%); }
+  #dark-sun .fr-scene::after { background: linear-gradient(180deg, transparent 38%, rgba(23,8,2,0.86) 68%, #170802 96%); }
+  #blades .fr-scene::after { background: linear-gradient(180deg, transparent 38%, rgba(7,13,18,0.86) 68%, #070d12 96%); }
+  #forgotten-realms .fr-scene img { object-position: 86% 50%; }
+  #dark-sun .fr-scene img { object-position: 4% 50%; }
+  #blades .fr-scene img { object-position: 96% 50%; }
+  #forgotten-realms .fr-head, #dark-sun .fr-head, #blades .fr-head { max-width: 640px; min-height: 0; }
+}
+@media (max-width: 640px) {
+  .feature-campaign { padding-top: 16.5rem; }
+  .fr-scene { height: 430px; }
+  .ds-strip::after { background: rgba(14,4,0,0.55); }
+}

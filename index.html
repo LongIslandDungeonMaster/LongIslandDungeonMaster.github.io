@@ -45,10 +45,10 @@
   <!-- Google Fonts: UnifrakturMaguntia (blackletter fallback) + Merriweather -->
   <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Merriweather+Sans:wght@400;700&display=swap" rel="stylesheet">
 
-  <link href="style.css" rel="stylesheet">
+  <link href="style.css?v=20261230" rel="stylesheet">
 
   <!-- Booking availability: single source of truth shared with /links -->
-  <script src="availability.js"></script>
+  <script src="availability.js?v=20261230"></script>
 
   <!-- Structured data: Local business / professional service -->
   <script type="application/ld+json">
@@ -111,7 +111,15 @@
           <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
           <li class="nav-item"><a class="nav-link" href="#the-dm">The DM</a></li>
           <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-          <li class="nav-item"><a class="nav-link" href="#campaigns">Campaigns</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Campaigns</a>
+            <ul class="dropdown-menu dropdown-menu-end lidm-dropdown">
+              <li><a class="dropdown-item" href="#forgotten-realms">Forgotten Realms</a></li>
+              <li><a class="dropdown-item" href="#dark-sun">Dark Sun</a></li>
+              <li><a class="dropdown-item" href="#blades">Blades in the Dark</a></li>
+              <li><a class="dropdown-item" href="#campaigns">All Campaigns</a></li>
+            </ul>
+          </li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Showcase</a>
             <ul class="dropdown-menu dropdown-menu-end lidm-dropdown">
@@ -170,6 +178,16 @@
     </div>
     <div class="scroll-hint"><i class="fas fa-chevron-down"></i></div>
   </header>
+
+  <!-- Dark Sun strip: sits under the header, links to #dark-sun -->
+  <a class="ds-strip" href="#dark-sun">
+    <img src="img/campaigns/dark-sun-strip.webp" alt="" width="2008" height="452">
+    <span class="ds-strip-text">
+      <span class="ds-strip-title">Dark Sun</span>
+      <span class="ds-strip-line" data-campaign-eyebrow="darkSun">No gods. No rain. No mercy.</span>
+      <span class="ds-strip-cta">Enter Athas <i class="fas fa-arrow-down" aria-hidden="true"></i></span>
+    </span>
+  </a>
 
   <!-- ===== ABOUT ===== -->
   <section id="about">
@@ -432,6 +450,160 @@
     </div>
   </section>
 
+  <!-- ===== SIGNATURE SETTING: FORGOTTEN REALMS ===== -->
+  <section id="forgotten-realms" class="feature-campaign">
+    <div class="fr-scene" aria-hidden="true"><img src="img/settings/faerun.webp" alt="" loading="lazy" width="1344" height="768"></div>
+    <div class="container">
+      <div class="fr-head">
+        <p class="fr-badge"><i class="fas fa-crown" aria-hidden="true"></i> My signature setting</p>
+        <h2 class="fc-title">Forgotten Realms</h2>
+        <p class="fc-lead">My home turf is the <strong>Forgotten Realms</strong>, three decades deep in Faer&ucirc;n. Name a city and I can tell you who runs it, who thinks they run it, and which tavern to stay out of.</p>
+        <div class="fr-actions">
+          <a class="btn btn-xl fc-btn" href="/book" data-campaign-cta="forgottenRealms">Start in Faer&ucirc;n</a>
+          <a class="fr-art game-shot" href="img/settings/faerun.webp" aria-label="Forgotten Realms, my signature setting, view full art">See the full art <i class="fas fa-expand" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <h3 class="fc-sub">Where do you want to go?</h3>
+      <div class="fr-places">
+        <div class="fr-place">
+          <div class="fr-place-art"><img src="img/campaigns/realms-waterdeep.webp" alt="A white-walled harbor city climbing a mountain at sunset, tall ships at anchor" loading="lazy" width="960" height="548"><h4>Waterdeep</h4></div>
+          <p>The City of Splendors, with a dungeon under it that has no bottom.</p>
+          <p class="fr-run">Dragon Heist, Dungeon of the Mad Mage</p>
+        </div>
+        <div class="fr-place">
+          <div class="fr-place-art"><img src="img/campaigns/realms-sword-coast.webp" alt="A red dragon flying over sea cliffs and an old coast road" loading="lazy" width="960" height="548"><h4>The Sword Coast</h4></div>
+          <p>Old roads, small towns, and dragons with long memories.</p>
+          <p class="fr-run">Phandelver and Below, Hoard of the Dragon Queen, Storm King's Thunder</p>
+        </div>
+        <div class="fr-place">
+          <div class="fr-place-art"><img src="img/campaigns/realms-icewind-dale.webp" alt="A snowbound lakeside village under green and violet northern lights" loading="lazy" width="960" height="548"><h4>Icewind Dale</h4></div>
+          <p>Ten towns, three lakes, and a winter that will not end.</p>
+          <p class="fr-run">Rime of the Frostmaiden</p>
+        </div>
+        <div class="fr-place">
+          <div class="fr-place-art"><img src="img/campaigns/realms-baldurs-gate.webp" alt="A river city at night with a burning red rift open in the sky above its bridge" loading="lazy" width="960" height="548"><h4>Baldur's Gate</h4></div>
+          <p>A city so crooked that Hell put in a claim.</p>
+          <p class="fr-run">Descent into Avernus</p>
+        </div>
+        <div class="fr-place">
+          <div class="fr-place-art"><img src="img/campaigns/realms-underdark.webp" alt="Giant glowing mushrooms in a vast cavern before a dark carved city" loading="lazy" width="960" height="548"><h4>The Underdark</h4></div>
+          <p>No sun, no maps, and something ahead of you breathing.</p>
+          <p class="fr-run">Out of the Abyss</p>
+        </div>
+        <div class="fr-place">
+          <div class="fr-place-art"><img src="img/campaigns/realms-chult.webp" alt="A jungle temple guarded by stone serpents, a long-necked dinosaur in the mist" loading="lazy" width="960" height="548"><h4>Chult</h4></div>
+          <p>Jungle, dinosaurs, and a tomb built by someone who hates you.</p>
+          <p class="fr-run">Tomb of Annihilation</p>
+        </div>
+      </div>
+      <p class="fc-legal">Forgotten Realms and Dungeons &amp; Dragons are trademarks of Wizards of the Coast. This table is independent and is not affiliated with or endorsed by Wizards.</p>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED CAMPAIGN: DARK SUN ===== -->
+  <section id="dark-sun" class="feature-campaign">
+    <div class="fr-scene" aria-hidden="true"><img src="img/campaigns/dark-sun-scene.webp" alt="" loading="lazy" width="1747" height="990"></div>
+    <div class="container">
+      <div class="fr-head fr-head-right">
+        <p class="fc-status" data-campaign="darkSun"></p>
+        <h2 class="fc-title">Dark Sun</h2>
+        <p class="fc-lead">The gods never answered here. Magic burned the green out of the world, steel is worth more than the hand that holds it, and a full waterskin will get you killed. Welcome to Athas. Try to see the end of the week.</p>
+        <p class="fc-news">The official Dark Sun returns to D&amp;D in early 2027. There are two ways to be ready for it.</p>
+      </div>
+
+      <div class="ds-offers">
+        <article class="ds-offer">
+          <div class="ds-offer-art"><img src="img/campaigns/dark-sun-play.webp" alt="Four cloaked adventurers on a dune looking toward a walled desert city" loading="lazy" width="960" height="548"></div>
+          <h3>Play it now</h3>
+          <p>Start a campaign on Athas today with my own 5e conversion. Learn how the world works, count your water, lose a character or two, and be a veteran of the wastes by the time the new books land.</p>
+          <a class="btn btn-xl fc-btn" href="/book#open" data-campaign-cta="darkSun">Start a campaign</a>
+        </article>
+        <article class="ds-offer">
+          <div class="ds-offer-art"><img src="img/campaigns/dark-sun-reserve.webp" alt="A lone traveler before colossal city gates opening on golden light" loading="lazy" width="960" height="548"></div>
+          <h3>Reserve for the release</h3>
+          <p>Put your group down for a campaign using the official books, <em>Edge of Oblivion</em> and <em>Blood and Power</em>. Reserve now and we plan your characters and your first session before they come out.</p>
+          <a class="btn btn-xl fc-btn fc-btn-line" href="/book#open" data-campaign-cta="darkSun">Reserve a campaign</a>
+        </article>
+      </div>
+      <h3 class="fc-sub">Where your campaign could begin</h3>
+      <div class="openings">
+        <article class="opening">
+          <div class="opening-art"><img src="img/campaigns/dark-sun-arena.webp" alt="A lone gladiator facing a burning gate in a packed arena" loading="lazy" width="960" height="548"></div>
+          <div class="opening-body">
+            <h4>Blood on the Sand</h4>
+            <p>You start in the fighting pits of a city-state, with a bone weapon and a bout at dawn. Win the crowd and you might win your freedom. What you do with it is the campaign.</p>
+          </div>
+        </article>
+        <article class="opening">
+          <div class="opening-art"><img src="img/campaigns/dark-sun-caravan.webp" alt="A line of robed travelers crossing red dunes below a ruined ziggurat" loading="lazy" width="960" height="548"></div>
+          <div class="opening-body">
+            <h4>The Last Caravan</h4>
+            <p>A merchant house is paying triple for one more run across the wastes. The last two caravans never came in. You have ten days of water and an eleven-day road.</p>
+          </div>
+        </article>
+        <article class="opening">
+          <div class="opening-art"><img src="img/campaigns/dark-sun-ruin.webp" alt="A traveler before a ruined doorway glowing green in a sandstorm" loading="lazy" width="960" height="548"></div>
+          <div class="opening-body">
+            <h4>What the Storm Uncovered</h4>
+            <p>A storm has stripped the sand off a ruin older than any living king. Every power on Athas wants what is inside, and you happened to get there first.</p>
+          </div>
+        </article>
+      </div>
+      <dl class="fc-facts ds-facts">
+        <div><dt>Table</dt><dd>Long Island or online</dd></div>
+        <div><dt>Sessions</dt><dd>4 to 8 hours</dd></div>
+        <div><dt>Who</dt><dd>Come alone or bring a group</dd></div>
+      </dl>
+      <p class="fc-legal">Dark Sun and Dungeons &amp; Dragons are trademarks of Wizards of the Coast. This table is independent and is not affiliated with or endorsed by Wizards.</p>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED CAMPAIGN: BLADES IN THE DARK ===== -->
+  <section id="blades" class="feature-campaign">
+    <div class="fr-scene" aria-hidden="true"><img src="img/campaigns/blades-scene.webp" alt="" loading="lazy" width="1747" height="990"></div>
+    <div class="fc-scene fc-scene-rain" aria-hidden="true"></div>
+    <div class="container">
+      <div class="fr-head">
+        <p class="fc-status" data-campaign="bladesInTheDark"></p>
+        <h2 class="fc-title">Blades <span>in the</span> Dark</h2>
+        <p class="fc-lead">The sun broke centuries ago and the dead never left. Your crew of thieves, killers and con artists works the haunted city of Doskvol, one job at a time. We skip the planning, open in the middle of the heist, and flash back when you need to show how you saw it coming.</p>
+        <dl class="fc-facts">
+          <div><dt>System</dt><dd>Blades in the Dark</dd></div>
+          <div><dt>Table</dt><dd>Long Island or online</dd></div>
+          <div><dt>New to it?</dt><dd>No experience needed</dd></div>
+        </dl>
+      </div>
+      <h3 class="fc-sub">Three ways to start</h3>
+      <div class="openings">
+        <article class="opening">
+          <div class="opening-art"><img src="img/campaigns/blades-score.webp" alt="A giant brass vault door standing open, gold light spilling out" loading="lazy" width="960" height="548"></div>
+          <div class="opening-body">
+            <h4>The First Score</h4>
+            <p>A new crew, one good lead and a vault that is not on any plan of the building. Pull it off and the whole city learns your name, which is its own problem.</p>
+          </div>
+        </article>
+        <article class="opening">
+          <div class="opening-art"><img src="img/campaigns/blades-turf.webp" alt="A hooded figure crouched on a rooftop above a gaslit street in the rain" loading="lazy" width="960" height="548"></div>
+          <div class="opening-body">
+            <h4>Turf War</h4>
+            <p>The gang that ran your streets is gone. Three others want the corner. You live there, you know every rooftop, and you would like to keep it.</p>
+          </div>
+        </article>
+        <article class="opening">
+          <div class="opening-art"><img src="img/campaigns/blades-cargo.webp" alt="A canal boat carrying a crate that crackles with blue light" loading="lazy" width="960" height="548"></div>
+          <div class="opening-body">
+            <h4>The Quiet Cargo</h4>
+            <p>You move things past the lightning walls and never ask what is in the crate. Tonight the crate has started asking about you.</p>
+          </div>
+        </article>
+      </div>
+      <div class="fc-cta">
+        <a class="btn btn-xl fc-btn" href="/book" data-campaign-cta="bladesInTheDark">Join the crew</a>
+      </div>
+      <p class="fc-legal">Blades in the Dark is a game by John Harper and One Seven Design. This table is independent and is not affiliated with or endorsed by the publisher.</p>
+    </div>
+  </section>
+
   <!-- ===== CAMPAIGNS ===== -->
   <section id="campaigns">
     <div class="campaign-header">
@@ -451,7 +623,7 @@
       <div class="mentoring-card" data-reveal>
         <span class="avail avail-open"><i class="fas fa-circle" aria-hidden="true"></i> One-on-one sessions still open for booking</span>
         <h3>Behind the Screen Mentoring</h3>
-        <p>The campaign roster is full &mdash; but I'm still taking <strong>one-on-one mentoring &amp; consultations</strong> for DMs (no new full groups for now). Whether you're stuck, starting out, or sharpening your craft, we work it through together, one screen to another.</p>
+        <p id="mentoringRoster">The campaign roster is full &mdash; but I'm still taking <strong>one-on-one mentoring &amp; consultations</strong> for DMs (no new full groups for now). Whether you're stuck, starting out, or sharpening your craft, we work it through together, one screen to another.</p>
         <p>Bring an idea &mdash; or even a <strong>bare story skeleton</strong> &mdash; and we'll flesh it out into something you can actually run.</p>
         <p class="mentoring-perk"><i class="fas fa-gift" aria-hidden="true"></i> You don't just leave with knowledge: every session includes a <strong>finished PDF or Adventure Keeper of your own work</strong>, built from what we create &mdash; included in the fee.</p>
         <a class="event-cta" href="https://calendly.com/longislanddungeonmaster/30min" target="_blank" rel="noopener">Book a 1-on-1 session &rarr;</a>
@@ -548,15 +720,10 @@
       </div>
 
       <div class="text-center mt-5 mb-4">
-        <h3 class="catalog-title">Homebrew <span class="amp">&amp;</span> Signature Worlds</h3>
-        <p class="section-sub">Where thirty years of craft really shows. My home turf is the <strong>Forgotten Realms</strong> &mdash; three decades deep in Faer&ucirc;n &mdash; run alongside original and converted settings you won't find anywhere else.</p>
+        <h3 class="catalog-title">Homebrew <span class="amp">&amp;</span> Custom Worlds</h3>
+        <p class="section-sub">Where thirty years of craft really shows. Original and converted settings you won't find anywhere else.</p>
       </div>
       <div class="campaign-grid worlds-grid">
-        <a class="campaign-tile campaign-tile-signature" href="img/settings/faerun.webp" aria-label="Forgotten Realms — Faerûn, my signature setting — view full art">
-          <img src="img/settings/faerun.webp" alt="A city of towers and spires beneath a rising moon — the Forgotten Realms" loading="lazy" width="650" height="350">
-          <span class="signature-ribbon"><i class="fas fa-crown" aria-hidden="true"></i>Signature</span>
-          <span class="campaign-name">Forgotten Realms &mdash; Faer&ucirc;n <i class="fas fa-expand" aria-hidden="true"></i></span>
-        </a>
         <a class="campaign-tile" href="img/settings/dark-sun.webp" aria-label="Dark Sun — Athas, my homebrew conversion — view full art">
           <img src="img/settings/dark-sun.webp" alt="A swollen dark sun over a cracked, sun-scorched waste — Athas" loading="lazy" width="650" height="350">
           <span class="tile-tag">Homebrew</span>
@@ -572,7 +739,20 @@
           <span class="campaign-name">…or a Custom World, built for you <i class="fas fa-expand" aria-hidden="true"></i></span>
         </a>
       </div>
-      <p class="section-sub text-center mt-3" style="font-size:0.95rem;opacity:0.85;">Also fluent in the published settings &mdash; Eberron, Ravenloft, Spelljammer, Planescape, Dragonlance, Theros, Wildemount &amp; more.</p>
+
+      <div class="text-center mt-5 mb-4">
+        <h3 class="catalog-title">The Published Settings</h3>
+        <p class="section-sub">Also fluent in these, and more. Ask about yours.</p>
+      </div>
+      <div class="adventure-grid">
+        <span class="adventure-pill">Eberron</span>
+        <span class="adventure-pill">Ravenloft</span>
+        <span class="adventure-pill">Spelljammer</span>
+        <span class="adventure-pill">Planescape</span>
+        <span class="adventure-pill">Dragonlance</span>
+        <span class="adventure-pill">Theros</span>
+        <span class="adventure-pill">Wildemount</span>
+      </div>
     </div>
   </section>
 
@@ -1194,6 +1374,31 @@
       const cal = document.getElementById('calendarStatus');
       if (cal && !TAKING_NEW_CAMPAIGN_CLIENTS) {
         cal.innerHTML = '<span class="avail avail-full"><i class="fas fa-lock" aria-hidden="true"></i> Not taking new groups. This calendar books one-on-one DM mentoring.</span>';
+      }
+
+      // Single campaigns can be open while the general roster is full.
+      const OPEN = (window.LIDM_AVAILABILITY && window.LIDM_AVAILABILITY.openCampaigns) || {};
+      const NAMES = { forgottenRealms: ['Forgotten Realms', '#forgotten-realms'], darkSun: ['Dark Sun', '#dark-sun'], bladesInTheDark: ['Blades in the Dark', '#blades'] };
+      const isOpen = key => TAKING_NEW_CAMPAIGN_CLIENTS || !!OPEN[key];
+      document.querySelectorAll('[data-campaign]').forEach(n => {
+        n.innerHTML = isOpen(n.dataset.campaign)
+          ? '<span class="avail avail-open"><i class="fas fa-circle" aria-hidden="true"></i> Campaign available now</span>'
+          : '<span class="avail avail-full"><i class="fas fa-hourglass-half" aria-hidden="true"></i> Table full, waitlist open</span>';
+      });
+      document.querySelectorAll('[data-campaign-eyebrow]').forEach(n => {
+        if (isOpen(n.dataset.campaignEyebrow)) n.textContent = 'Play now or reserve for the 2027 release';
+      });
+      document.querySelectorAll('[data-campaign-cta]').forEach(n => {
+        if (!isOpen(n.dataset.campaignCta)) n.textContent = 'Join the waitlist';
+      });
+      const openNow = Object.keys(NAMES).filter(k => OPEN[k]);
+      if (openNow.length && !TAKING_NEW_CAMPAIGN_CLIENTS) {
+        const links = openNow.map(k => '<a href="' + NAMES[k][1] + '">' + NAMES[k][0] + '</a>').join(', ').replace(/, (?=[^,]*$)/, ' and ');
+        el.innerHTML = '<span class="avail avail-open campaign-open-line"><i class="fas fa-circle" aria-hidden="true"></i><span>Seats open: ' + links + '</span></span><br>' + el.innerHTML;
+        const roster = document.getElementById('mentoringRoster');
+        if (roster) roster.innerHTML = roster.innerHTML
+          .replace(/^The campaign roster/, 'Outside of ' + links + ', the campaign roster');
+        if (cal) cal.innerHTML = '<span class="avail avail-open"><i class="fas fa-circle" aria-hidden="true"></i><span>Book here for one-on-one mentoring, or an intro call about ' + links + '</span></span>';
       }
     })();
 
