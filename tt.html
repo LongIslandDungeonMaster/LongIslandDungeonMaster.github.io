@@ -47,10 +47,10 @@
   <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Merriweather+Sans:wght@400;700&display=swap" rel="stylesheet">
 
   <!-- Reuse the site's brand system: colors, Breathe Fire @font-face, .gothic, .amp -->
-  <link href="style.css" rel="stylesheet">
+  <link href="style.css?v=20261230" rel="stylesheet">
 
   <!-- Booking availability: same source of truth the homepage reads -->
-  <script src="availability.js"></script>
+  <script src="availability.js?v=20261230"></script>
 
   <style>
     /* ============================================================
@@ -208,7 +208,8 @@
     .tree-foot a:hover { text-decoration: underline; }
 
     @media (min-width: 560px) { .wordmark { font-size: 2.9rem; } }
-  </style>
+    .link-btn[hidden], .links[hidden], .rule[hidden] { display: none; }
+    </style>
 </head>
 
 <body>
@@ -243,6 +244,31 @@
     </nav>
 
     <!-- ===== The asks ===== -->
+    <!-- Open campaigns: each button shows only while its openCampaigns flag is on -->
+    <div class="rule" id="openRule" hidden>Seats Open Now</div>
+
+    <nav class="links" id="openLinks" aria-label="Campaigns with open seats" hidden>
+
+      <a class="link-btn open-campaign" data-campaign="darkSun" href="https://longislanddungeonmaster.com/#dark-sun" hidden>
+        <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.5 4.9l1.4-1.4 2.8 2.8-1.4 1.4zM16.3 17.7l1.4-1.4 2.8 2.8-1.4 1.4zM3.5 19.1l2.8-2.8 1.4 1.4-2.8 2.8zM16.3 6.3l2.8-2.8 1.4 1.4-2.8 2.8z"/></svg></span>
+        <span class="txt"><strong>Dark Sun</strong><span>Play now or reserve for the 2027 release</span></span>
+        <svg class="arrow" viewBox="0 0 320 512" aria-hidden="true"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>
+      </a>
+
+      <a class="link-btn open-campaign" data-campaign="bladesInTheDark" href="https://longislanddungeonmaster.com/#blades" hidden>
+        <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l3 4v9H9V5zM5 14h14v2.5H5zM10.7 17h2.6v4h-2.6zM12 20.5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z"/></svg></span>
+        <span class="txt"><strong>Blades in the Dark</strong><span>Heists in a haunted city. New players welcome</span></span>
+        <svg class="arrow" viewBox="0 0 320 512" aria-hidden="true"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>
+      </a>
+
+      <a class="link-btn open-campaign" data-campaign="forgottenRealms" href="https://longislanddungeonmaster.com/#forgotten-realms" hidden>
+        <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3h3v2h3V3h4v2h3V3h3v7l-2 2v10h-4v-5a2 2 0 0 0-4 0v5H6V12l-2-2z"/></svg></span>
+        <span class="txt"><strong>Forgotten Realms</strong><span>My signature setting, thirty years deep</span></span>
+        <svg class="arrow" viewBox="0 0 320 512" aria-hidden="true"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>
+      </a>
+
+    </nav>
+
     <div class="rule">Work With Me</div>
 
     <nav class="links" aria-label="Work with me">
@@ -345,6 +371,13 @@
     (function () {
       var A = window.LIDM_AVAILABILITY || {};
       var open = { solo: A.takingSoloSessions !== false, group: !!A.takingNewCampaignClients };
+      var camp = A.openCampaigns || {};
+      document.querySelectorAll('.open-campaign').forEach(function (btn) {
+        if (!camp[btn.getAttribute('data-campaign')]) return;
+        btn.hidden = false;
+        document.getElementById('openRule').hidden = false;
+        document.getElementById('openLinks').hidden = false;
+      });
       document.querySelectorAll('.avail-btn').forEach(function (btn) {
         var isOpen = !!open[btn.getAttribute('data-avail')];
         var sub = btn.querySelector('.avail-sub');
